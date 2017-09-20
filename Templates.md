@@ -8,7 +8,7 @@ There are very simple example files included, but you can create your own from t
 
 ## Purpose
 
-### Pages
+### [Pages](Pages)
 
 You want to create pages for static, unchanging content, such as to describe policy. The `titles.json` files is a key-value mapping of file to human readable title.
 
