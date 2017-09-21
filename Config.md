@@ -11,4 +11,4 @@ For these items, see [templates](Templates).
 
 * `pageDirectory`: By default, "pages."
 * `viewDirectory`: By default, "views."
-* `resDirectory`:  By default, "res."
+* `resDirectory`:  Optional. If not used, then the route on `/res` will not be wired up; you can choose to instead handle the route with a web server in front of the application server. By default, "res."
