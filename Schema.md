@@ -4,6 +4,33 @@ Legacy, unknown, unused, or future use columns withheld. Key information is not 
 
 BoolEnum is a non-nullable (unless stated otherwise) `Enum(True, False)`.
 
+### Triggers
+
+Set up triggers like this so INSERTing new items will give them proper IDs.
+
+```sql
+CREATE DEFINER=`root`@`localhost` TRIGGER `BeforeCreateDownload` BEFORE INSERT ON `Downloads` FOR EACH ROW BEGIN
+    SET New.DLUUID = UUIDBIN(UUID());
+END
+```
+
+### UDFs
+
+```sql
+CREATE DEFINER=`root`@`localhost` FUNCTION `UUIDBIN`(
+	`_uuid` TINYTEXT
+)
+RETURNS binary(16)
+LANGUAGE SQL
+DETERMINISTIC
+NO SQL
+SQL SECURITY DEFINER
+COMMENT ''
+BEGIN
+	RETURN UNHEX(REPLACE(_uuid, '-', ''));
+END
+```
+
 ## Products
 
 Name | Type | Purpose
