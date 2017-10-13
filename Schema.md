@@ -6,7 +6,7 @@ BoolEnum is a non-nullable (unless stated otherwise) `Enum(True, False)`.
 
 ### Triggers
 
-Set up triggers like this so INSERTing new items will give them proper IDs.
+Set up triggers like this so INSERTing new items will give them proper IDs. Do it for downloads, flags, mirrors, products, screenshots, releases, and users.
 
 ```sql
 CREATE DEFINER=`root`@`localhost` TRIGGER `BeforeCreateDownload` BEFORE INSERT ON `Downloads` FOR EACH ROW BEGIN
@@ -120,3 +120,33 @@ Hostname | Varchar(50) | The hostname of the mirror.
 IsOnline | EnumBool Null | If the mirror is online and working.
 Location | Varchar(50) | The mirror's location.
 Country | Enum('FR','UK','US','JP','EU','CA') | What country or region the mirror is in.
+
+## Users
+
+Name | Type | Purpose
+-----|------|--------
+UserID | Binary(16) Not Null | The user's UUID.
+Email | Varchar(80) Not Null | The user's email.
+AccountEnabled | EnumBool Default True | If the user can log in.
+Password | Varchar(64) Not Null | The user's password, in SHA-1.
+Salt | Varchar(64) | The salt applied to the user's password before hashing.
+ShortName | Varchar(64) | The user's name.
+RegistrationTime | Timestamp Not Null | When the user registered.
+LastSeenTime | Timestamp Not Null | When the user last logged in.
+RegistrationIP | Varchar(45) Not Null | The IP the account was created from.
+ThemeName | Varchar(50) Not Null Default "default" | A theme name. Reserved for future use.
+
+## UserFlagHolders
+
+Name | Type | Purpose
+-----|------|--------
+FlagUUID | Binary(16) Not Null | The UUID of the flag.
+UserUUID | Binary(16) Not Null | The UUID of the user.
+Added | Timestamp Not Null | When the right was added.
+
+## UserFlags
+
+Name | Type | Purpose
+-----|------|--------
+FlagUUID | Binary(16) Not Null | The UUID of the flag.
+FlagName | Varchar(15) Not Null | The short name of the flag. ("sa" and "vip" are used for now.)
