@@ -1,6 +1,6 @@
 ## Notes on tables
 
-Legacy, unknown, unused, or future use columns withheld. Key information is not shown. It may be out of date; when in doubt, consult the source code to see how objects from the database are used.
+Legacy, unknown, unused, or future use columns withheld. Key information is not shown. It may be out of date; when in doubt, consult the source code or install script in `deploy/install.sql` to see how objects from the database are used.
 
 BoolEnum is a non-nullable (unless stated otherwise) `Enum(True, False)`.
 
@@ -128,8 +128,8 @@ Name | Type | Purpose
 UserID | Binary(16) Not Null | The user's UUID.
 Email | Varchar(80) Not Null | The user's email.
 AccountEnabled | EnumBool Default True | If the user can log in.
-Password | Varchar(64) Not Null | The user's password, in SHA-1.
-Salt | Varchar(64) | The salt applied to the user's password before hashing.
+Password | Varchar(64) Not Null | The user's password, in SHA-1, or bcrypt. (prefixed by `$`)
+Salt | Varchar(64) | If using SHA-1, the salt applied to the user's password before hashing. Not used for bcrypt.
 ShortName | Varchar(64) | The user's name.
 RegistrationTime | Timestamp Not Null | When the user registered.
 LastSeenTime | Timestamp Not Null | When the user last logged in.
